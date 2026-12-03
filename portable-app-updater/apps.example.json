@@ -1,0 +1,238 @@
+{
+  "_note": "Example entries. Asset patterns, data folders and preserve lists are drafts: check them against one real release and your real folders before the first update. On Linux, '~' means $HOME.",
+  "defaults": {
+    "channel": "stable",
+    "strategy": "swap",
+    "keepBackups": 1
+  },
+  "apps": [
+    {
+      "name": "PCSX2",
+      "aliases": ["ps2"],
+      "tags": ["emulator", "sony"],
+      "source": { "type": "github", "repo": "PCSX2/pcsx2" },
+      "channels": { "nightly": { "prerelease": true } },
+      "windows": {
+        "path": "D:\\Emulators\\PCSX2",
+        "exe": "pcsx2-qt.exe",
+        "asset": "windows-x64-Qt\\.7z$",
+        "preserve": ["bios", "cache", "cheats", "covers", "gamesettings", "inis", "memcards", "patches", "snaps", "sstates", "textures"],
+        "markers": ["portable.ini"],
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/PCSX2.AppImage",
+        "asset": "linux-appimage-x64-Qt\\.AppImage$",
+        "dataDirs": ["~/.config/PCSX2"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "DuckStation",
+      "aliases": ["ps1", "psx"],
+      "tags": ["emulator", "sony"],
+      "source": { "type": "github", "repo": "stenzek/duckstation" },
+      "channels": { "stable": { "tag": "latest" }, "beta": { "tag": "preview" } },
+      "windows": {
+        "path": "D:\\Emulators\\DuckStation",
+        "exe": "duckstation-qt-x64-ReleaseLTCG.exe",
+        "asset": "windows-x64-release\\.zip$",
+        "preserve": ["bios", "cache", "cheats", "covers", "gamesettings", "inputprofiles", "memcards", "savestates", "screenshots", "textures", "settings.ini"],
+        "markers": ["portable.txt"],
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/DuckStation.AppImage",
+        "asset": "x64\\.AppImage$",
+        "dataDirs": ["~/.local/share/duckstation"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "RPCS3",
+      "aliases": ["ps3"],
+      "tags": ["emulator", "sony"],
+      "source": { "type": "github", "repo": "RPCS3/rpcs3-binaries-win" },
+      "windows": {
+        "path": "D:\\Emulators\\RPCS3",
+        "exe": "rpcs3.exe",
+        "asset": "\\.7z$",
+        "preserve": ["config", "dev_hdd0", "dev_hdd1", "dev_flash", "dev_usb000", "savestates", "cache", "patches", "GuiConfigs", "games.yml"],
+        "markers": [],
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "repo": "RPCS3/rpcs3-binaries-linux",
+        "path": "/run/media/USER/Games/Emulators/RPCS3.AppImage",
+        "asset": "\\.AppImage$",
+        "dataDirs": ["~/.config/rpcs3", "~/.cache/rpcs3"],
+        "preserve": [],
+        "_comment": "Example of an AppImage on a separate game drive in portable mode: its data lives in RPCS3.AppImage.home/ next to the file, which the swap never touches.",
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "Cemu",
+      "aliases": ["wiiu", "wii u"],
+      "tags": ["emulator", "nintendo"],
+      "source": { "type": "github", "repo": "cemu-project/Cemu" },
+      "channels": { "beta": { "prerelease": true } },
+      "windows": {
+        "path": "D:\\Emulators\\Cemu",
+        "exe": "Cemu.exe",
+        "asset": "windows-x64\\.zip$",
+        "preserve": ["portable"],
+        "markers": [],
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/Cemu.AppImage",
+        "asset": "x86_64\\.AppImage$",
+        "dataDirs": ["~/.config/Cemu", "~/.local/share/Cemu", "~/.cache/Cemu"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "Dolphin",
+      "aliases": ["gamecube", "gc", "wii"],
+      "tags": ["emulator", "nintendo"],
+      "source": { "type": "web", "page": "https://dolphin-emu.org/download/", "note": "Windows builds are not on GitHub Releases. Read the download page; stable = 'Release' section, beta/dev = top of 'Development versions'." },
+      "windows": {
+        "path": "D:\\Emulators\\Dolphin",
+        "exe": "Dolphin.exe",
+        "asset": "x64\\.7z$",
+        "preserve": ["User"],
+        "markers": ["portable.txt"],
+        "installed": { "version": "unknown", "date": null }
+      },
+      "_linux_note": "No official AppImage; on Linux Dolphin is normally a Flatpak, which this skill doesn't manage (flatpak update --user)."
+    },
+    {
+      "name": "Azahar",
+      "aliases": ["3ds", "citra", "lime3ds"],
+      "tags": ["emulator", "nintendo"],
+      "_note": "Successor of Citra and Lime3DS. Runs 3DS games only, not DS games (see melonDS).",
+      "source": { "type": "github", "repo": "azahar-emu/azahar" },
+      "channels": { "beta": { "prerelease": true } },
+      "windows": {
+        "path": "D:\\Emulators\\Azahar",
+        "exe": "azahar.exe",
+        "asset": "azahar-windows-msvc-.*\\.zip$",
+        "preserve": ["user"],
+        "markers": [],
+        "_comment": "A 'user' folder next to azahar.exe makes it portable; create it once if you don't have one.",
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/Azahar.AppImage",
+        "asset": "^azahar\\.AppImage$",
+        "dataDirs": ["~/.local/share/azahar-emu", "~/.config/azahar-emu"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "melonDS",
+      "aliases": ["ds", "nds", "dsi"],
+      "tags": ["emulator", "nintendo"],
+      "source": { "type": "github", "repo": "melonDS-emu/melonDS" },
+      "windows": {
+        "path": "D:\\Emulators\\melonDS",
+        "exe": "melonDS.exe",
+        "asset": "windows-x86_64\\.zip$",
+        "preserve": ["melonDS.toml", "bios7.bin", "bios9.bin", "firmware.bin", "dsi_bios7.bin", "dsi_bios9.bin", "dsi_firmware.bin", "dsi_nand.bin"],
+        "markers": [],
+        "_comment": "Config sits next to the exe. Saves go next to the ROMs by default, so they aren't affected. BIOS/firmware entries only matter if you keep them in this folder.",
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/melonDS.AppImage",
+        "asset": "appimage-x86_64\\.zip$",
+        "_comment": "The AppImage ships inside a .zip; the script unpacks it.",
+        "dataDirs": ["~/.config/melonDS"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "PPSSPP",
+      "aliases": ["psp"],
+      "tags": ["emulator", "sony"],
+      "source": { "type": "github", "repo": "hrydgard/ppsspp" },
+      "windows": {
+        "path": "D:\\Emulators\\PPSSPP",
+        "exe": "PPSSPPWindows64.exe",
+        "asset": "Windows-x64\\.zip$",
+        "preserve": ["memstick"],
+        "markers": [],
+        "_comment": "A 'memstick' folder next to the exe makes it portable (saves, states, config, textures).",
+        "installed": { "version": "unknown", "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/PPSSPP.AppImage",
+        "asset": "anylinux-x86_64\\.AppImage$",
+        "dataDirs": ["~/.config/ppsspp"],
+        "preserve": [],
+        "installed": { "version": "unknown", "date": null }
+      }
+    },
+    {
+      "name": "Eden",
+      "aliases": ["switch", "nx", "yuzu"],
+      "tags": ["emulator", "nintendo"],
+      "_note": "Off GitHub since its 2026 DMCA takedown; official builds come only from Eden's own Forgejo server (files hosted on stable.eden-emu.dev). No sizes or checksums are published, so updates show verified: false. Nightlies are hosted separately; only stable is set up here.",
+      "source": { "type": "forgejo", "api": "https://git.eden-emu.dev/api/v1/repos", "repo": "eden-emu/eden" },
+      "windows": {
+        "path": "D:\\Emulators\\Eden",
+        "exe": "eden.exe",
+        "variants": {
+          "v3-pgo": {
+            "asset": "^Eden-Windows-.*-amd64-clang-pgo\\.zip$",
+            "requires": "x86-64-v3",
+            "note": "amd64/x86_64 v3, PGO. Built with MinGW. Requires Ryzen, 4th gen Intel, or newer.",
+            "detect": "eden.exe contains the text 'Mingw-w64 runtime failure' (shared with v3-standard)"
+          },
+          "v3-standard": {
+            "asset": "^Eden-Windows-.*-amd64-gcc-standard\\.zip$",
+            "requires": "x86-64-v3",
+            "note": "amd64/x86_64 v3, non-PGO. Built with MinGW. Requires Ryzen, 4th gen Intel, or newer. Only kept for users who already run it.",
+            "detect": "same marker as v3-pgo"
+          },
+          "msvc-standard": {
+            "asset": "^Eden-Windows-.*-amd64-msvc-standard\\.zip$",
+            "note": "amd64/x86_64 (MSVC). Any x86_64 CPU. Also Eden's advice if the v3 build shows graphical issues (e.g. Pokemon Scarlet & Violet).",
+            "detect": "eden.exe contains 'VCRUNTIME140' and no 'Mingw-w64 runtime failure'"
+          }
+        },
+        "firstInstall": { "prefer": "v3-pgo", "fallback": "msvc-standard", "check": "scripts/check-cpu.ps1" },
+        "_comment": "Other builds on the release: rog-ally-* (Zen 4 only), arm64-*. Add a variant to use one.",
+        "preserve": ["user"],
+        "markers": [],
+        "installed": { "version": "unknown", "variant": null, "date": null }
+      },
+      "linux": {
+        "path": "~/Applications/Eden.AppImage",
+        "variants": {
+          "amd64-pgo": {
+            "asset": "^Eden-Linux-.*-amd64-clang-pgo\\.AppImage$",
+            "requires": "x86-64-v3",
+            "note": "amd64, PGO. Needs Ryzen, 4th gen Intel (Haswell), or newer."
+          },
+          "legacy-pgo": {
+            "asset": "^Eden-Linux-.*-legacy-clang-pgo\\.AppImage$",
+            "note": "Legacy amd64, PGO. For pre-Ryzen or pre-Haswell CPUs: use this if you have anything like that."
+          }
+        },
+        "_detect": "The AppImages carry no build marker. Use the original file name (Eden-Linux-<ver>-<build>.AppImage) seen during onboarding, else ask the user.",
+        "firstInstall": { "prefer": "amd64-pgo", "fallback": "legacy-pgo", "check": "scripts/check-cpu.sh" },
+        "_comment": "Also on the release: steamdeck-* (Zen 2) and rog-ally-* (Zen 4). Patterns end in AppImage$ so the .zsync files never match.",
+        "dataDirs": ["~/.local/share/eden", "~/.config/eden"],
+        "preserve": [],
+        "installed": { "version": "unknown", "variant": null, "date": null }
+      }
+    }
+  ]
+}

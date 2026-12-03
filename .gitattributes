@@ -1,0 +1,12 @@
+# Normalize line endings in the repo; pick what each file needs on checkout.
+* text=auto
+
+# Shell scripts MUST be LF, or they fail on Linux ("bad interpreter", "$'\r': command not found"),
+# even when the repo was cloned on Windows with core.autocrlf=true.
+*.sh   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+
+# Windows-only scripts: CRLF is the Windows convention.
+*.ps1  text eol=crlf

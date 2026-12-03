@@ -1,0 +1,26 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repo checks (frontmatter, sh syntax, LF, exec bit, JSON)
+        run: sh tools/validate.sh
+      - name: ShellCheck
+        run: shellcheck -S warning $(git ls-files '*.sh')
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse all .ps1 with Windows PowerShell 5.1
+        shell: powershell
+        run: .\tools\validate.ps1

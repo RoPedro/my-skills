@@ -1,0 +1,28 @@
+# Personal, machine-specific data. Skills keep it next to their SKILL.md, inside this
+# repo's folder (through the links), so it must never be committed.
+portable-app-updater/apps.json
+
+# Downloads, builds and archives
+*.AppImage
+*.zip
+*.7z
+*.exe
+*.dll
+*.old-*
+*.backup-*
+
+# Credentials: this repo is public
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+
+# Tooling
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
