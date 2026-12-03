@@ -61,6 +61,8 @@ done
 
 [ -n "$name" ] && [ -n "$path" ] || result needs_input "reason=need --name and --path"
 case $channel in stable | beta | nightly) ;; *) result needs_input "reason=bad channel: $channel" ;; esac
+# apps.json stores paths like "~/Applications/X.AppImage": match the literal "~/" and expand it.
+# shellcheck disable=SC2088
 case $path in "~/"*) path="$HOME/${path#\~/}" ;; esac
 
 # ---- HTTP helpers (curl preferred, wget fallback) -------------------------------------

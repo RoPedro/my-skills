@@ -11,7 +11,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Repo checks (frontmatter, sh syntax, LF, exec bit, JSON)
         run: sh tools/validate.sh
       - name: ShellCheck
@@ -20,7 +20,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Parse all .ps1 with Windows PowerShell 5.1
         shell: powershell
         run: .\tools\validate.ps1
