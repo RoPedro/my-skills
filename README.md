@@ -29,6 +29,12 @@ tools/validate.*          # pre-push checks (also run by CI)
 | Skill | What it does |
 | --- | --- |
 | [portable-app-updater](portable-app-updater/SKILL.md) | Updates portable apps (emulators) from their official releases: portable folders on Windows, AppImages on Linux, without touching user data |
+| [humanizer](humanizer/SKILL.md) | Rewrites AI-sounding text so it reads like a person wrote it. Vendored from [blader/humanizer](https://github.com/blader/humanizer) (MIT, see `humanizer/LICENSE`) with one tweak: it does **not** run by default. Before generating an article, docs, an answer, a PR/commit description or an issue, the agent asks first; a "yes" is remembered for the session, a "no" or an explicit disable ends it |
+
+> **Vendoring note:** `humanizer/` is a copy of an external skill, not written here, so
+> don't "fix" its wording to match the rest of this repo. Update it by re-copying
+> `SKILL.md` from upstream and re-applying the **When to use this skill** section (and the
+> matching `description`), which are this repo's additions. Keep `LICENSE` in sync.
 
 ## Consumers
 
